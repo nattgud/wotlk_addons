@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: DeathTracker
+## Notes: Cause of Death tracker
+## Author: NightGod
+## Version: 1.0
+## SavedVariables: DeathTrackerDB
+
+DeathTracker.lua

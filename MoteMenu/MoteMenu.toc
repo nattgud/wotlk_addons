@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: MoteMenu
+## Notes: Quick emote launcher with categories, favorites and keybinding support.
+## Author: MoteMenu
+## Version: 1.0
+## SavedVariables: MoteMenuDB
+
+Bindings.xml
+MoteMenu.lua

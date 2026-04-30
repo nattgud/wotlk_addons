@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: GSEstimator
+## Notes: An addon to try to estimate GS of opposing faction
+## Author: NG
+## Version: 1.0
+
+GSEstimator.lua

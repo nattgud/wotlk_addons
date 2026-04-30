@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: NightNote
+## Notes: A simple notetaking addon. Saving notes across characters.
+## Author: NG
+## Version: 1.0
+## SavedVariables: NightNoteDB
+## OptionalDeps: Ace3, LibDataBroker-1.1, LibDBIcon-1.0
+
+NightNote.lua

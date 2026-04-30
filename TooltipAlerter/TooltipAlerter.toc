@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: TooltipAlerter
+## Notes: A simple addon to react on specifik words in tooltip.
+## Author: NG
+## Version: 0.1
+## SavedVariables: TooltipAlerterDB
+
+TooltipAlerter.lua

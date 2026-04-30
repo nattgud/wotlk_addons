@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: GearClass
+## Notes: Adding classnames in gear tooltip. A rough estimate
+## Author: NG
+## Version: 1.0
+
+GearClass.lua

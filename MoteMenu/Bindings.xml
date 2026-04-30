@@ -1,0 +1,6 @@
+<Bindings>
+    <Binding name="MOTEMENU_TOGGLE" description="Toggle MoteMenu" header="MOTEMENU_BINDINGS_HEADER" runOnUp="false" defaultKey="ALT-E">
+        MoteMenu_ToggleBinding()
+    </Binding>
+</Bindings>
+

@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: RuneCost
+## Notes: A simple overlay over abilities to show the cost of runes.
+## Author: NG
+## Version: 1.0
+## SavedVariables: RuneCostDB
+
+RuneCost.lua

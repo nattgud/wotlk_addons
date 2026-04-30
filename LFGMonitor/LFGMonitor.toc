@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: LFGMonitor
+## Notes: Simple colorcoded dots around LFG minimap icon to show which roles are found or not.
+## Author: NG
+## Version: 1.0
+
+LFGMonitor.lua

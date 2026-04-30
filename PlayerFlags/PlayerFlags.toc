@@ -1,0 +1,8 @@
+## Interface: 30300
+## Title: PlayerFlags
+## Notes: Flag players as ban, alert, caution, friend or note.
+## Author: 
+## Version: 1.0
+## SavedVariables: PlayerFlagsDB
+
+PlayerFlags.lua

@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: TargetAlert
+## Notes: A simple addon to notify the player when attacked by opposing faction
+## Author: NG
+## Version: 1.0
+
+TargetAlert.lua

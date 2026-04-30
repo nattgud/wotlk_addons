@@ -1,0 +1,9 @@
+## Interface: 30300
+## Title: NightRoller
+## Notes: Show item, count and types, for rolls
+## Author: NG
+## Version: 1.1
+## SavedVariables: NightRollerDB
+
+NightRoller.lua
+NightRollerOptions.lua
