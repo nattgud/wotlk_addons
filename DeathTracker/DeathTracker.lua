@@ -166,23 +166,8 @@ end
 
 ------------------------------------------------------------------------
 -- Adaptive column layout
---
--- Columns (left → right), each with a minimum and preferred width:
---   rank   : "#1"        – min 14,  pref 20   – drop first if very narrow
---   spell  : description – min 60,  pref ∞    – always shown, takes remaining space
---   dmg    : damage num  – min 36,  pref 52   – always shown
---   time   : "-Xs"       – min 28,  pref 36   – drop second
---
--- Breakpoints (card inner width = frame width − 14 for padding):
---   ≥ 220  → all 5 columns
---   ≥ 180  → rank + spell + dmg + time  (drop kb)
---   ≥ 130  → rank + spell + dmg         (drop kb + time)
---   <  130 → spell + dmg only           (drop kb + time + rank)
 ------------------------------------------------------------------------
-
--- Returns a layout table for the given inner card width
 local function getLayout(innerW)
-    -- Fixed column widths that scale slightly with available space
     local W = {}
 
     if innerW >= 220 then
@@ -226,7 +211,6 @@ local function getLayout(innerW)
         W.spellW = innerW - W.dmgW - 2
     end
 
-    -- Clamp spellW so it never goes negative
     W.spellW = math.max(W.spellW, 20)
 
     return W
@@ -310,15 +294,12 @@ for i,name in ipairs(TAB_NAMES) do
 end
 
 ------------------------------------------------------------------------
--- Bottom bar: two rows – enemy type filters (row 1) + clear (row 2)
+-- Bottom bar
 ------------------------------------------------------------------------
-
--- Separator above the bottom bar (one row = ~20px)
 local botSep = mkLine(win,"sep")
 botSep:SetPoint("BOTTOMLEFT", win,"BOTTOMLEFT",  5, 22)
 botSep:SetPoint("BOTTOMRIGHT",win,"BOTTOMRIGHT", -5, 22)
 
--- ── Single row: label + checkboxes + clear ───────────────────────────
 local filterBar = CreateFrame("Frame",nil,win)
 filterBar:SetHeight(20)
 filterBar:SetPoint("BOTTOMLEFT", win,"BOTTOMLEFT",  6, 2)
@@ -344,13 +325,11 @@ local function refreshCheckboxes()
     for _,c in ipairs(checkboxes) do c.cb:SetChecked(c.getF()) end
 end
 
--- Checkboxes packed tightly after "Track:" label (~38px wide)
 makeCheck(filterBar,"Mobs",    0, function() return settings.trackMobs    end, function(v) settings.trackMobs=v    end)
 makeCheck(filterBar,"Elites",  40, function() return settings.trackElites  end, function(v) settings.trackElites=v  end)
 makeCheck(filterBar,"Players", 88, function() return settings.trackPlayers end, function(v) settings.trackPlayers=v end)
 makeCheck(filterBar,"Bosses", 140, function() return settings.trackBosses  end, function(v) settings.trackBosses=v  end)
 
--- Clear button on the same row, right-aligned
 local clearBtn = CreateFrame("Button",nil,filterBar)
 clearBtn:SetSize(36,13); clearBtn:SetPoint("RIGHT",filterBar,"RIGHT",-10,0)
 clearBtn:SetBackdrop({bgFile="Interface\\DialogFrame\\UI-DialogBox-Background",
@@ -390,7 +369,6 @@ local HDR_H    = 14
 local ROW_H    = 12
 local CARD_GAP = 3
 
--- Left padding inside a card frame (accounts for backdrop inset)
 local INNER_PAD_L = 6
 local INNER_PAD_R = 6
 
@@ -442,40 +420,36 @@ local function renderCard(c, entry, yTop)
     local bg=COL[sty.bg]; f:SetBackdropColor(bg[1],bg[2],bg[3],bg[4] or 1)
     local br=COL[sty.brd]; f:SetBackdropBorderColor(br[1],br[2],br[3],br[4] or 1)
 
-    -- Compute available inner width for data rows
-    -- frame width is dynamic; use scrollFrame width minus card side padding and inner padding
     local frameW = scrollFrame:GetWidth() - CARD_PAD * 2
     local innerW = frameW - INNER_PAD_L - INNER_PAD_R
     local layout = getLayout(innerW)
 
     local yHeader = -2
 
-    -- name (takes space between left edge and tag)
     c.nameFS:ClearAllPoints()
     c.nameFS:SetPoint("TOPLEFT",  f, "TOPLEFT",  8, yHeader)
     c.nameFS:SetPoint("TOPRIGHT", c.tagFS, "TOPLEFT", -6, 0)
     sc(c.nameFS, sty.col)
     c.nameFS:SetText(entry.name)
 
-    -- tag
     c.tagFS:ClearAllPoints()
     c.tagFS:SetPoint("TOPRIGHT", c.timeFS, "TOPLEFT", -8, yHeader)
     sc(c.tagFS, sty.col)
     c.tagFS:SetText(sty.tag)
 
-    -- time-ago
     c.timeFS:ClearAllPoints()
     c.timeFS:SetPoint("TOPRIGHT", f, "TOPRIGHT", -INNER_PAD_R, yHeader)
     c.timeFS:SetText(timeAgo(entry.time))
 
-    -- hit rows
+    -- Store entry reference for lightweight time refresh
+    c.entry = entry
+
     for r=1,CFG.topN do
         local row=c.rows[r]; local hit=entry.hits[r]
         if hit then
             local yRow = -(HDR_H + (r-1)*ROW_H + 2)
-            local xCursor = INNER_PAD_L  -- left cursor (offset from frame left)
+            local xCursor = INNER_PAD_L
 
-            -- ── rank ──────────────────────────────────────────────────
             if layout.showRank then
                 row.rank:ClearAllPoints()
                 row.rank:SetPoint("TOPLEFT", f, "TOPLEFT", xCursor, yRow)
@@ -489,8 +463,6 @@ local function renderCard(c, entry, yTop)
                 row.rank:Hide()
             end
 
-            -- ── spell (takes remaining space) ─────────────────────────
-            -- We anchor spell from left and give it a fixed width derived from layout
             row.spell:ClearAllPoints()
             row.spell:SetPoint("TOPLEFT", f, "TOPLEFT", xCursor, yRow)
             row.spell:SetWidth(math.max(layout.spellW, 20))
@@ -499,10 +471,8 @@ local function renderCard(c, entry, yTop)
             row.spell:SetText(hit.spell)
             row.spell:Show()
 
-            -- Right-side columns: anchored from RIGHT of frame
             local xRight = INNER_PAD_R
 
-            -- ── time ──────────────────────────────────────────────────
             if layout.showTime then
                 row.time:ClearAllPoints()
                 row.time:SetPoint("TOPRIGHT", f, "TOPRIGHT", -xRight, yRow)
@@ -516,7 +486,6 @@ local function renderCard(c, entry, yTop)
                 row.time:Hide()
             end
 
-            -- ── dmg ───────────────────────────────────────────────────
             row.dmg:ClearAllPoints()
             row.dmg:SetPoint("TOPRIGHT", f, "TOPRIGHT", -xRight, yRow)
             row.dmg:SetWidth(layout.dmgW)
@@ -538,7 +507,6 @@ end
 local emptyFS
 
 function win.Render()
-    -- Update canvas width to match current scrollFrame size (window may have been resized)
     canvas:SetWidth(scrollFrame:GetWidth())
 
     local filtered = {}
@@ -577,33 +545,54 @@ function win.Render()
     end
     canvas:SetHeight(math.max(cursor, scrollFrame:GetHeight()))
     scrollFrame:UpdateScrollChildRect()
-    scrollFrame:SetVerticalScroll(0)
+    -- NOTE: SetVerticalScroll(0) intentionally removed here.
+    -- Scroll is only reset to top when a new death occurs (see pushDeath).
 end
 
--- Refresh time-ago labels every 60s, re-render on window resize, scan boss frames
-local ticker=CreateFrame("Frame"); local elapsed=0; local bossElapsed=0
-local lastWidth = 0
-ticker:SetScript("OnUpdate",function(self,dt)
-    elapsed=elapsed+dt
-    if elapsed>=1 then elapsed=0; if win:IsShown() then win.Render() end end
+------------------------------------------------------------------------
+-- Lightweight time-only refresh (runs every second)
+-- Only updates the timeFS fontstring on each visible card.
+-- Does NOT touch scroll position, canvas height, or card layout.
+------------------------------------------------------------------------
+local function refreshTimes()
+    for _, c in ipairs(cardPool) do
+        if c and c.frame:IsShown() and c.entry then
+            c.timeFS:SetText(timeAgo(c.entry.time))
+        end
+    end
+end
 
-    -- Re-render if window width changed (user is resizing)
+------------------------------------------------------------------------
+-- Ticker: time refresh every 1s, resize detection, boss scanner
+------------------------------------------------------------------------
+local ticker = CreateFrame("Frame")
+local elapsed = 0
+local bossElapsed = 0
+local lastWidth = 0
+
+ticker:SetScript("OnUpdate", function(self, dt)
+    elapsed = elapsed + dt
+    if elapsed >= 1 then
+        elapsed = 0
+        if win:IsShown() then refreshTimes() end
+    end
+
     local w = win:GetWidth()
     if w ~= lastWidth then
         lastWidth = w
         if win:IsShown() then win.Render() end
     end
 
-    bossElapsed=bossElapsed+dt
-    if bossElapsed>=0.1 then
-        bossElapsed=0
+    bossElapsed = bossElapsed + dt
+    if bossElapsed >= 0.1 then
+        bossElapsed = 0
         if UnitAffectingCombat("player") then
-            for i=1,4 do
-                local uid="boss"..i
-                local g=UnitGUID(uid)
-                local n=UnitName(uid)
+            for i = 1, 4 do
+                local uid = "boss"..i
+                local g = UnitGUID(uid)
+                local n = UnitName(uid)
                 if g and n and not knownBosses[g] then
-                    knownBosses[g]=n
+                    knownBosses[g] = n
                 end
             end
         end
@@ -721,7 +710,6 @@ cFrame:SetScript("OnEvent",function(self,event,...)
 
     local _,subevent,srcGUID,srcName,_,dstGUID,dstName,dstFlags = select(1,...)
 
-    -- Scan boss frames on every event so we never miss a one-shot boss
     for i=1,4 do
         local uid="boss"..i
         local g=UnitGUID(uid)
@@ -729,7 +717,6 @@ cFrame:SetScript("OnEvent",function(self,event,...)
         if g and n then knownBosses[g]=n end
     end
 
-    -- Damage tracking
     if DMG_EVENTS[subevent] then
         local isMember  = memberGuids[dstGUID]
         local rawType   = not isMember and getRawType(dstFlags or 0, dstGUID)
@@ -760,12 +747,12 @@ cFrame:SetScript("OnEvent",function(self,event,...)
         end
     end
 
-    -- Death
     if subevent=="UNIT_DIED" then
         local mName=memberGuids[dstGUID]
         if mName then
             pushDeath(mName, dstGUID, false, nil)
             win.Render()
+            scrollFrame:SetVerticalScroll(0)
             if not win:IsShown() then win:Show() end
             return
         end
@@ -786,6 +773,7 @@ cFrame:SetScript("OnEvent",function(self,event,...)
             if rawType and isTracked(rawType) then
                 pushDeath(eName, dstGUID, true, rawType)
                 win.Render()
+                scrollFrame:SetVerticalScroll(0)
                 if not win:IsShown() then win:Show() end
             end
             enemyGuids[dstGUID]    = nil
@@ -863,7 +851,9 @@ SlashCmdList["DEATHTRACKER"]=function(msg)
             time=GetTime(),
             hits={{rank=1,spell='"Fireball" from Mage',dmg=12345,time=2,isKB=true,col="r1"}},
         })
-        win.Render(); if not win:IsShown() then win:Show() end
+        win.Render()
+        scrollFrame:SetVerticalScroll(0)
+        if not win:IsShown() then win:Show() end
 
     elseif win:IsShown() then win:Hide()
     else win:Show() end
