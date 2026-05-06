@@ -16,10 +16,10 @@ local required = {
 ["Iron Deposit"] = { prof="Mining", skill=125 },
 ["Gold Vein"] = { prof="Mining", skill=155 },
 ["Mithril Deposit"] = { prof="Mining", skill=175 },
-["Truesilver Deposit"] = { prof="Mining", skill=230 },
-["Small Thorium Vein"] = { prof="Mining", skill=245 },
-["Rich Thorium Vein"] = { prof="Mining", skill=275 },
-["Fel Iron Deposit"] = { prof="Mining", skill=300 },
+["Truesilver Deposit"] = { prof="Mining", skill=210 },
+["Small Thorium Vein"] = { prof="Mining", skill=230 },
+["Rich Thorium Vein"] = { prof="Mining", skill=255 },
+["Fel Iron Deposit"] = { prof="Mining", skill=275 },
 ["Adamantite Deposit"] = { prof="Mining", skill=325 },
 ["Rich Adamantite Deposit"] = { prof="Mining", skill=350 },
 ["Khorium Vein"] = { prof="Mining", skill=375 },
@@ -623,6 +623,16 @@ local skinData = {
     }
 },
 
+[35625] = {
+    name = "Eternal Life", skill = 0,
+    zones = {
+        { zone = "Sholazar Basin", tip = "Mature Lashers 100%, Living Lashers 26.8%, Servants of Freya 26.5%" },
+        { zone = "Borean Tundra", tip = "Mature Lashers 100%, Living Lashers 26.8%" },
+        { zone = "Crystalsong Forest", tip = "Unbound Ancients 27.3%" },
+        { zone = "Zul'Drak", tip = "Mossy Rampagers 22.8%" },
+    }
+},
+
 
 -- =============================================
 -- JEWELCRAFTING
@@ -942,7 +952,9 @@ local skinData = {
 [36923] = {
     name = "Scarlet Ruby", skill = 400,
     zones = {
-        { zone = "Storm Peaks / Icecrown / Sholazar Basin", tip = "Titanium Vein (prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
@@ -956,77 +968,100 @@ local skinData = {
 [36926] = {
     name = "Sky Sapphire", skill = 400,
     zones = {
-        { zone = "Storm Peaks / Icecrown", tip = "Titanium Vein (prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36928] = {
     name = "Autumn's Glow", skill = 400,
     zones = {
-        { zone = "Storm Peaks / Sholazar Basin", tip = "Titanium Vein (prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36929] = {
     name = "Forest Emerald", skill = 400,
     zones = {
-        { zone = "Sholazar Basin / Storm Peaks", tip = "Titanium Vein (prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
+    }
+},
+
+[36927] = {
+    name = "Twilight Opal", skill = 400,
+    zones = {
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36930] = {
-    name = "Twilight Opal", skill = 400,
-    zones = {
-        { zone = "Icecrown / Storm Peaks", tip = "Titanium Vein (prospecting)" },
-    }
-},
-
-[36931] = {
     name = "Monarch Topaz", skill = 400,
     zones = {
-        { zone = "Storm Peaks / Sholazar Basin", tip = "Titanium Vein (prospecting)" },
+        { zone = "Ulduar", tip = "Pure Saronite Deposit" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36932] = {
     name = "Ametrine", skill = 450,
     zones = {
-        { zone = "Storm Peaks / Icecrown", tip = "Titanium Vein (sällsynt prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36933] = {
     name = "Cardinal Ruby", skill = 450,
     zones = {
-        { zone = "Storm Peaks / Icecrown", tip = "Titanium Vein (sällsynt prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36934] = {
     name = "Eye of Zul", skill = 450,
     zones = {
-        { zone = "Storm Peaks / Icecrown", tip = "Titanium Vein (sällsynt prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36935] = {
     name = "Majestic Zircon", skill = 450,
     zones = {
-        { zone = "Storm Peaks / Icecrown", tip = "Titanium Vein (sällsynt prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36936] = {
     name = "Dreadstone", skill = 450,
     zones = {
-        { zone = "Storm Peaks / Icecrown", tip = "Titanium Vein (sällsynt prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
 [36937] = {
     name = "King's Amber", skill = 450,
     zones = {
-        { zone = "Storm Peaks / Icecrown", tip = "Titanium Vein (sällsynt prospecting)" },
+        { zone = "Icecrown",        tip = "Titanium Ore (prospecting) (~240)" },
+        { zone = "Sholazar Basin",  tip = "Titanium Ore (prospecting) (~112)" },
+        { zone = "The Storm Peaks", tip = "Titanium Ore (prospecting) (~104)" },
     }
 },
 
